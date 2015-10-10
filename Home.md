@@ -2,7 +2,8 @@
 
 Development Roadmap.
 
-- WIKI structured data guide
+- WIKI App Structure
 - WIKI creating pages
-- WIKI Header template guide
-- 
+- WIKI Header template
+- WIKI Less Structure
+- WIKI Expanding server.js
