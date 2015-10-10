@@ -1,1 +1,8 @@
-Welcome to the FrontEndSeed wiki!
+# FrontEndSeed Wiki
+
+Development Roadmap.
+
+- WIKI structured data guide
+- WIKI creating pages
+- WIKI Header template guide
+- 
