@@ -42,4 +42,40 @@ grunt.initConfig({
 
 grunt.registerTask('default', ['babel']);
 ```
+
 At this point the loader is doing the lifting so we dont need to define anything except the settings. Basically take the config that the vendor suggests. But only copy the json array after the name of the plugin. So for us everything after and omitting `babel: {`.
+
+However we are not done yet. note the file `/grunt-tasks/aliases.js` here we define what tasks we want to run given different scenarios.
+
+```
+{
+    "default": ["build"],
+
+    "compile-local": [
+        "less",
+        "notify:finished"
+    ],
+
+    "build": [  
+        "compile-local"
+    ]
+}
+``` 
+
+so to add babel we would all it to our `compile-local` task list 
+
+```
+{
+    "default": ["build"],
+
+    "compile-local": [
+        "less",
+        "notify:finished",
+        "babel"
+    ], 
+
+    "build": [  
+        "compile-local"
+    ]
+}
+```
