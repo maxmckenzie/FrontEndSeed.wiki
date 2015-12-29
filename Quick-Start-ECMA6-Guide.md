@@ -145,7 +145,7 @@ class Thing {
 
 This is, of course far from a complete guide, but as your average web developer this is all you really need to know to begin using ECMA6.
 
-to load all of this we include the <script> tag to the file and call it in the footer with jquery
+to load all of this we include the `script` tag to the file and call it in the footer with jquery
 
 ```
 var thing;
