@@ -1,9 +1,7 @@
 # FrontEndSeed Wiki
 
-Development Roadmap.
+- [Creating Pages](https://github.com/maxmckenzie/FrontEndSeed/wiki/Creating-pages)
 
-- WIKI App Structure
-- WIKI creating pages
-- WIKI Header template
-- WIKI Less Structure
-- WIKI Expanding server.js
+- todo Header template
+- todo Less Structure
+- todo Expanding server.js
