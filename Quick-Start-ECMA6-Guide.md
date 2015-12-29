@@ -153,3 +153,20 @@ $(function(){
   thing = new Thing();
 });
 ```
+
+## Other good rules to remeber
+
+don't use `var` anymore to define scope use `let`. The reason is let is now scoped and also has advantages with callbacks.
+
+functions are also now different. Where we once did this
+
+```
+$div.on('click', function(e) {
+  doThang();
+});
+```
+is now
+```
+$div.on('click', e => doThang());
+```
+although, you'll probably not wanna do that in this case. because you still wanna `e.preventDefault();`
