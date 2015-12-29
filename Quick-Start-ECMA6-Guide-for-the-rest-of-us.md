@@ -143,6 +143,10 @@ class Thing {
 }
 ```
 
+Really for the developer these changes are just syntax based, a diff of these two methods would look like so
+
+![diff of ECMA6 vs prototype thanks to https://github.com/orgs/ouropencode/people/Joeasaurus](http://i.imgur.com/Cbjp18g.png)
+
 This is, of course far from a complete guide, but as your average web developer this is all you really need to know to begin using ECMA6.
 
 to load all of this we include the `script` tag to the file and call it in the footer with jquery
