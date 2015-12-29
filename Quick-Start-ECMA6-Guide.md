@@ -28,12 +28,12 @@ which worked for a while. we then go further and everything is a `function =` th
 So now we use a constructor 
 
 ```
-var Thing = function () {
+var thing = function () {
   // call your methods here e.g
-  Thing.x()
+  thing.x()
 };
 
-Thing.prototype.x = function () {
+thing.prototype.x = function () {
     //some javascript
 };
 ```
@@ -45,22 +45,22 @@ ECMA6 comes out and your mates jump on board. and you left wondering where the .
 well lets take a look at this example javascript that's written with the prototype method. Lets say its a commenting app.
 
 ```
-var Thing = function (th) {
+var thing = function (th) {
   this.th = th;
-  Thing.sendMessage()
-  Thing.deleteMessage(id)
-  Thing.editMessage(id)
+  thing.sendMessage()
+  thing.deleteMessage(id)
+  thing.editMessage(id)
 };
 
-Thing.prototype.sendMessage = function () {
+thing.prototype.sendMessage = function () {
     //some javascript
 };
 
-Thing.prototype.deleteMessage = function (id) {
+thing.prototype.deleteMessage = function (id) {
     //some javascript
 };
 
-Thing.prototype.editMessage = function (id) {
+thing.prototype.editMessage = function (id) {
     //some javascript
 };
 ```
@@ -68,21 +68,20 @@ Thing.prototype.editMessage = function (id) {
 now in ECMA6 we change this up. instead of our main function
 
 ```
-var Thing = function (th) {
-  this.th = th;
-  Thing.sendMessage()
-  Thing.deleteMessage(id)
-  Thing.editMessage(id)
-};
+var thing = function (th) {
+  thing.sendMessage()
+  thing.deleteMessage(id)
+  thing.editMessage(id)
+}
 ```
 
 we create a constructor
 
 ```
 constructor() {
-  Thing.sendMessage()
-  Thing.deleteMessage(id)
-  Thing.editMessage(id)
+  thing.sendMessage()
+  thing.deleteMessage(id)
+  thing.editMessage(id)
 }
 ```
 this by the way is all wrapped in a class. So it would look like so.
@@ -90,9 +89,9 @@ this by the way is all wrapped in a class. So it would look like so.
 ```
 class Thing {
   constructor() {
-    Thing.sendMessage()
-    Thing.deleteMessage(id)
-    Thing.editMessage(id)
+    thing.sendMessage()
+    thing.deleteMessage(id)
+    thing.editMessage(id)
   }
 }
 ```
@@ -102,20 +101,20 @@ Now we can add these functions in. So where before we had
 ```
 var Thing = function (th) {
   this.th = th;
-  Thing.sendMessage()
-  Thing.deleteMessage(id)
-  Thing.editMessage(id)
+  thing.sendMessage()
+  thing.deleteMessage(id)
+  thing.editMessage(id)
 };
 
-Thing.prototype.sendMessage = function (id) {
+thing.prototype.sendMessage = function (id) {
     //some javascript
 };
 
-Thing.prototype.deleteMessage = function () {
+thing.prototype.deleteMessage = function () {
     //some javascript
 };
 
-Thing.prototype.editMessage = function (id) {
+thing.prototype.editMessage = function (id) {
     //some javascript
 };
 ```
@@ -125,16 +124,16 @@ we would now write the below and add a module
 ```
 class Thing {
   constructor() {
-    Thing.sendMessage()
-    Thing.deleteMessage(id)
-    Thing.editMessage(id)
+    thing.sendMessage()
+    thing.deleteMessage(id)
+    thing.editMessage(id)
   }
   
-  SendMessage(id) {
+  sendMessage(id) {
     //some javascript
   }
 
-  DeleteMessage(id) {
+  deleteMessage(id) {
     //some javascript
   }
 
