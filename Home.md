@@ -1,8 +1,6 @@
 # FrontEndSeed Wiki
 
-- [Creating Pages](https://github.com/maxmckenzie/FrontEndSeed/wiki/Creating-pages)
-- [Creating new grunt tasks](https://github.com/maxmckenzie/FrontEndSeed/wiki/Adding-new-grunt-tasks)
-
-- todo Header template
-- todo Less Structure
-- todo Expanding server.js
+RoadMap
+- Less structure
+- Expanding the app into its own `/src/Seed_Core.js` file. Which loads in the `/src/lib/Seed_WebServer.js` routing.
+- Grunt Images re-sizing and picture fill.
