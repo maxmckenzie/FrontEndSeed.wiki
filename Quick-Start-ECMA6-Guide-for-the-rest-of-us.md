@@ -1,6 +1,8 @@
-You may have heard you may have not but ECMA6 has been released. this is essentially the new version of javascript. But just like CSS3 and HTML5 there seems to be quite some hype. So I've written this as a guide on how to write ECMA6 in your projects. of course not every browser supports ECMA6 but not to worry we have a grunt task loaded in for that.
+You may have heard, you may have not but the new version of javascript ECMA6 has been released. This is a guide on how to write ECMA6 now in your projects. Of course not every browser supports ECMA6 but not to worry we have babel.js loaded in as a grunt task for that.
 
-So if you're into your javascript you may have started by grabbing jquery and doing this in a lib.js folder
+before we go into things in ECMA6 to care about. First lets look over the different ways in which many have written javascript.
+
+You may have started by grabbing jquery and doing this in a lib.js folder
 
 ```
 $(function(){
@@ -11,7 +13,7 @@ $(function(){
 })
 ```
 
-in one long list. Which worked for a while. if you need to abstract a little the within that function we can add a 
+This is what I started by doing adding all the javascript to one long list. Which worked for a while. Then you learn some more and start using functions.
 
 ```
 var thing = function {
@@ -21,89 +23,92 @@ var thing = function {
 thing();
 ```
 
-which worked for a while. we then go further and everything is a `function =` this is ok but we start to loose  the ability to share methods and values.
+This is ok but we start to lose the ability to share methods.
 
-> I have not wuite got my head round this but read this and it should help http://stackoverflow.com/questions/310870/use-of-prototype-vs-this-in-javascript
+> I have not quite got my head round this, but read this and it should help. http://stackoverflow.com/questions/310870/use-of-prototype-vs-this-in-javascript
 
-So now we use a constructor 
+Like many a javascript dev and after reading Douglas Crawford's, the good parts of javascript. We write js using `.prototype`. Check in the stack overflow link above as this has many advantages.
+
+We create a `thing` and call the function `functionName`. This is our constructor. Then we write our function `thing.prototype.functionName`. this way we maintain a nice object oriented way of maintaining our JS.
 
 ```
 var thing = function () {
   // call your methods here e.g
-  thing.x()
+  this.functionName()
 };
 
-thing.prototype.x = function () {
+thing.prototype.functionName = function () {
     //some javascript
 };
 ```
 
-So now we are at the point where we now write everything like this. The prototype method is the one. boom. Good to go. You've become the javascript guy. good job. Then they change everything... again.
+So we were at the point where we write everything like this. The prototype method is the one. boom. Good to go. You've become the javascript guy. good job. 
 
-ECMA6 comes out and your mates jump on board. and you left wondering where the .ptotype method is left in all this and what you js files should look like?
+Then they change things.
 
-well lets take a look at this example javascript that's written with the prototype method. Lets say its a commenting app.
+ECMA6 comes out and your mates jump on board and you'r left wondering where the .prototype method is left in all this and what you js files should look like?
+
+well let's take a look at this example javascript that's written with the prototype method. Let's say its a commenting app.
 
 ```
 var thing = function (th) {
   this.th = th;
-  thing.sendMessage()
-  thing.deleteMessage(id)
-  thing.editMessage(id)
+  this.sendMessage()
+  this.deleteMessage(id)
+  this.editMessage(id)
 };
 
-thing.prototype.sendMessage = function () {
+this.prototype.sendMessage = function () {
     //some javascript
 };
 
-thing.prototype.deleteMessage = function (id) {
+this.prototype.deleteMessage = function (id) {
     //some javascript
 };
-
-thing.prototype.editMessage = function (id) {
+this.prototype.editMessage = function (id) {
     //some javascript
 };
 ```
 
-now in ECMA6 we change this up. instead of our main function
+now in ECMA6 we change this up. instead of our main constructor function
 
 ```
 var thing = function (th) {
-  thing.sendMessage()
-  thing.deleteMessage(id)
-  thing.editMessage(id)
+  this.sendMessage()
+  this.deleteMessage(id)
+  this.editMessage(id)
 }
 ```
 
-we create a constructor
-
+In ECMA6 we now create a constructor using `constructor()`
 ```
 constructor() {
-  thing.sendMessage()
-  thing.deleteMessage(id)
-  thing.editMessage(id)
+  this.sendMessage()
+  this.deleteMessage(id)
+  this.editMessage(id)
 }
 ```
-this by the way is all wrapped in a class. So it would look like so.
+
+This is all wrapped up in a class. So it would look like so.
 
 ```
 class Thing {
   constructor() {
-    thing.sendMessage()
-    thing.deleteMessage(id)
-    thing.editMessage(id)
+    this.sendMessage()
+    this.deleteMessage(id)
+    this.editMessage(id)
   }
 }
 ```
 
-Now we can add these functions in. So where before we had 
+Now we can add in our functions. So where before we had.
 
 ```
-var Thing = function (th) {
+var thing = function (th) {
   this.th = th;
-  thing.sendMessage()
-  thing.deleteMessage(id)
-  thing.editMessage(id)
+  this.sendMessage()
+  this.deleteMessage(id)
+  this.editMessage(id)
 };
 
 thing.prototype.sendMessage = function (id) {
@@ -119,14 +124,14 @@ thing.prototype.editMessage = function (id) {
 };
 ```
 
-we would now write the below and add a module 
+In ECMA6 we would now write the below.
 
 ```
 class Thing {
   constructor() {
-    thing.sendMessage()
-    thing.deleteMessage(id)
-    thing.editMessage(id)
+    this.sendMessage()
+    this.deleteMessage(id)
+    this.editMessage(id)
   }
   
   sendMessage(id) {
@@ -143,9 +148,9 @@ class Thing {
 }
 ```
 
-This is, of course far from a complete guide, but as your average web developer this is all you really need to know to begin using ECMA6.
+This is, of course far from a complete guide, but as your average web developer this and arrows (more below) are the only things you really need to know to begin using ECMA6.
 
-to load all of this we include the `script` tag to the file and call it in the footer with jquery
+To load all of this you can include the `script` tag to the file and call an instance in the footer with jquery.
 
 ```
 var thing;
@@ -154,19 +159,22 @@ $(function(){
 });
 ```
 
-## Other good rules to remeber
+## Arrows and Let
 
-don't use `var` anymore to define scope use `let`. The reason is let is now scoped and also has advantages with callbacks.
+Don't use `var` anymore to define scope use `let`. The reason is let is now scoped and also has advantages with callbacks. I've been informed on good authority to always use `let` rather than `var`. Although its not the case. If the code you are writing is meant to be a `var` not a `let` you'll know about it, when you console freaks out.
 
 functions are also now different. Where we once did this
 
 ```
-$div.on('click', function(e) {
+$div.on('input', function(e) {
   doThang();
 });
 ```
-is now
+
+In ECMA6 we now use arrows `=>`
+
 ```
-$div.on('click', e => doThang());
+$div.on('input', (e) => { doThang() });
 ```
-although, you'll probably not wanna do that in this case. because you still wanna `e.preventDefault();`
+
+> it won't work unless you pass (e) in this example.
