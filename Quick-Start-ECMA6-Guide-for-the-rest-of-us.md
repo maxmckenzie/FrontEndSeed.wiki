@@ -25,15 +25,15 @@ thing();
 
 This is ok but we start to lose the ability to share methods.
 
-> I have not quite got my head round this, but read this and it should help. http://stackoverflow.com/questions/310870/use-of-prototype-vs-this-in-javascript
+> I have not quite got my head round this, but read this and it should help. 
 
-Like many a javascript dev and after reading Douglas Crawford's, the good parts of javascript. We write js using `.prototype`. Check in the stack overflow link above as this has many advantages.
+After reading Douglas Crawford's "The Good Parts of Javascript", I, like many a javascript dev, write JS using this `.prototype` functionality for building larger object structures. You may like to [take a look here](http://stackoverflow.com/questions/310870/use-of-prototype-vs-this-in-javascript).
 
-We create a `thing` and call the function `functionName`. This is our constructor. Then we write our function `thing.prototype.functionName`. this way we maintain a nice object oriented way of maintaining our JS.
-
+Now what we can do is define a constructor for an object named `thing` and define member functions that are available to call on instances of this object.
 ```
 var thing = function () {
-  // call your methods here e.g
+  // assign member variables & call your methods here e.g
+  this._velocity = 10000;
   this.functionName()
 };
 
@@ -46,9 +46,9 @@ So we were at the point where we write everything like this. The prototype metho
 
 Then they change things.
 
-ECMA6 comes out and your mates jump on board and you'r left wondering where the .prototype method is left in all this and what you js files should look like?
+ECMA6 comes out and your mates jump on board and you'r left wondering where the `.prototype` style is left in all this and what you JS files should look like?
 
-well let's take a look at this example javascript that's written with the prototype method. Let's say its a commenting app.
+Well let's take a look at this example javascript that's written with the `.prototype` style. Let's say its a commenting app.
 
 ```
 var thing = function (th) {
@@ -70,83 +70,9 @@ this.prototype.editMessage = function (id) {
 };
 ```
 
-now in ECMA6 we change this up. instead of our main constructor function
+In ECMA6, there is some really, really nice syntactic sugar for this global-looking, explicit design of code. It's really easy to switch to, but so much nicer on the brain!. See this diff:
 
-```
-var thing = function (th) {
-  this.sendMessage()
-  this.deleteMessage(id)
-  this.editMessage(id)
-}
-```
-
-In ECMA6 we now create a constructor using `constructor()`
-```
-constructor() {
-  this.sendMessage()
-  this.deleteMessage(id)
-  this.editMessage(id)
-}
-```
-
-This is all wrapped up in a class. So it would look like so.
-
-```
-class Thing {
-  constructor() {
-    this.sendMessage()
-    this.deleteMessage(id)
-    this.editMessage(id)
-  }
-}
-```
-
-Now we can add in our functions. So where before we had.
-
-```
-var thing = function (th) {
-  this.th = th;
-  this.sendMessage()
-  this.deleteMessage(id)
-  this.editMessage(id)
-};
-
-thing.prototype.sendMessage = function (id) {
-    //some javascript
-};
-
-thing.prototype.deleteMessage = function () {
-    //some javascript
-};
-
-thing.prototype.editMessage = function (id) {
-    //some javascript
-};
-```
-
-In ECMA6 we would now write the below.
-
-```
-class Thing {
-  constructor() {
-    this.sendMessage()
-    this.deleteMessage(id)
-    this.editMessage(id)
-  }
-  
-  sendMessage(id) {
-    //some javascript
-  }
-
-  deleteMessage(id) {
-    //some javascript
-  }
-
-  editMessage(id) {
-    //some javascript
-  }
-}
-```
+![icdiff](http://i.imgur.com/6flBN0w.png)
 
 This is, of course far from a complete guide, but as your average web developer this and arrows (more below) are the only things you really need to know to begin using ECMA6.
 
