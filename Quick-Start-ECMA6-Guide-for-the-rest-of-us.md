@@ -70,7 +70,7 @@ this.prototype.editMessage = function (id) {
 
 In ECMA6, there is some really, really nice syntactic sugar for this global-looking, explicit design of code. It's really easy to switch to, but so much nicer on the brain!. See this diff:
 
-![icdiff](http://i.imgur.com/6flBN0w.png)
+![icdiff](http://i.imgur.com/wJYApXK.png)
 
 This is, of course far from a complete guide, but as your average web developer this and arrows (more below) are the only things you really need to know to begin using ECMA6.
 
