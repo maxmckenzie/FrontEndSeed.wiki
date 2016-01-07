@@ -25,8 +25,6 @@ thing();
 
 This is ok but we start to lose the ability to share methods.
 
-> I have not quite got my head round this, but read this and it should help. 
-
 After reading Douglas Crawford's "The Good Parts of Javascript", I, like many a javascript dev, write JS using this `.prototype` functionality for building larger object structures. You may like to [take a look here](http://stackoverflow.com/questions/310870/use-of-prototype-vs-this-in-javascript).
 
 Now what we can do is define a constructor for an object named `thing` and define member functions that are available to call on instances of this object.
