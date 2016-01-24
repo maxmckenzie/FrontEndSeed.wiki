@@ -1,3 +1,4 @@
+- Enable Dual Use of twig and markdown templates
 - Grunt Images re-sizing and `<picturefill>` support https://github.com/scottjehl/picturefill.
 - Grunt Images Optimisation build to `/dist`
 - Assets Version number and s3 Deploy
