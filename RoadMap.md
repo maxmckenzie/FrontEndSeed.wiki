@@ -1,3 +1,4 @@
+- Some sort of swish loading animation whilst we get everything together in the background would be nice. We can get away with bigger noJS and browser warnings and we will get a higher PageSpeed score loading all our assets in the footer.
 - Enable Dual Use of twig and markdown templates
 - Grunt Images re-sizing and `<picturefill>` support https://github.com/scottjehl/picturefill.
 - Grunt Images Optimisation build to `/dist`
